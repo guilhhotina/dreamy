@@ -3,3 +3,5 @@
 .cache/
 Cargo.lock
 **.gguf
+*.gguf
+src/assets/*.gguf
