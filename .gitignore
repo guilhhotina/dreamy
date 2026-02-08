@@ -1,7 +1,3 @@
-/target
-**/*.rs.bk
-.cache/
-Cargo.lock
-**.gguf
 *.gguf
-src/assets/*.gguf
+src/assets/model.gguf
+src/assets/tokenizer.json

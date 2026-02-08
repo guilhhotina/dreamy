@@ -2,6 +2,7 @@
 name = "dreamy"
 version = "0.1.0"
 edition = "2021"
+build = "build.rs"
 
 [lib]
 crate-type = ["cdylib", "rlib"]
@@ -27,6 +28,9 @@ tokenizers = { version = "0.22", default-features = false, features = ["fancy-re
 [target.'cfg(target_arch = "wasm32")'.dependencies]
 bevy = { version = "0.18" }
 tokenizers = { version = "0.22", default-features = false, features = ["unstable_wasm"] }
+
+[build-dependencies]
+ureq = "2.9"
 
 [profile.release]
 opt-level = 3

@@ -21,10 +21,12 @@ impl ModelPaths {
 
 impl Default for ModelPaths {
     fn default() -> Self {
+        // Use assets downloaded during build
+        let assets_dir = PathBuf::from(std::env!("MODEL_ASSETS_DIR"));
         Self {
-            gguf: PathBuf::from("gemma-3-270m-it-Q4_K_M.gguf"),
-            config: PathBuf::from("gemma-3-270m-it/config.json"),
-            tokenizer: PathBuf::from("gemma-3-270m-it/tokenizer.json"),
+            gguf: assets_dir.join("model.gguf"),
+            config: assets_dir.join("config.json"),
+            tokenizer: assets_dir.join("tokenizer.json"),
         }
     }
 }
