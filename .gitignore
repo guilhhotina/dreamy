@@ -1,3 +1,4 @@
 *.gguf
 src/assets/model.gguf
 src/assets/tokenizer.json
+/target
