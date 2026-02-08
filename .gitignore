@@ -1,5 +1,4 @@
 /target
 **/*.rs.bk
-*.gguf
 .cache/
 Cargo.lock
