@@ -11,7 +11,7 @@ const CONFIG_SIZE: u64 = 1_352;
 
 fn main() {
     println!("cargo:rerun-if-changed=build.rs");
-    
+
     let out_dir = std::env::var("OUT_DIR").unwrap();
     let assets_dir = Path::new(&out_dir).join("assets");
     fs::create_dir_all(&assets_dir).unwrap();
@@ -27,7 +27,7 @@ fn main() {
 
 fn download_if_missing(dir: &Path, filename: &str, expected_size: u64) {
     let path = dir.join(filename);
-    
+
     // Check if file exists with correct size
     if let Ok(metadata) = fs::metadata(&path) {
         if metadata.len() == expected_size {
@@ -40,26 +40,28 @@ fn download_if_missing(dir: &Path, filename: &str, expected_size: u64) {
     println!("cargo:warning=Downloading {}...", filename);
 
     // Try to download
-    match ureq::get(&url)
-        .set("User-Agent", "dreamy-build/1.0")
-        .call() 
-    {
+    match ureq::get(&url).set("User-Agent", "dreamy-build/1.0").call() {
         Ok(response) => {
             let mut file = fs::File::create(&path).unwrap();
-            let mut reader = response.into_body().as_reader();
+            let mut reader = response.into_reader();
             std::io::copy(&mut reader, &mut file).unwrap();
             file.flush().unwrap();
-            
+
             let actual_size = fs::metadata(&path).unwrap().len();
             if actual_size == expected_size {
-                println!("cargo:warning=✓ Downloaded {} ({} bytes)", filename, actual_size);
+                println!(
+                    "cargo:warning= Downloaded {} ({} bytes)",
+                    filename, actual_size
+                );
             } else {
-                println!("cargo:warning=⚠ Size mismatch for {}: expected {}, got {}", 
-                    filename, expected_size, actual_size);
+                println!(
+                    "cargo:warning= Size mismatch for {}: expected {}, got {}",
+                    filename, expected_size, actual_size
+                );
             }
         }
         Err(e) => {
-            println!("cargo:warning=⚠ Failed to download {}: {}", filename, e);
+            println!("cargo:warning= Failed to download {}: {}", filename, e);
             // Don't panic - let the build continue and fail at runtime if file is needed
         }
     }
